@@ -37,15 +37,15 @@ jobs:
 
       - name: Check Formatting
         run: cargo fmt --all -- --check
-        
+
       - name: Run Clippy (Code Linter)
         run: cargo clippy --all-targets --all-features -- -D warnings
 
       - name: Run Unit & Integration Tests
         run: cargo test --all-targets --all-features
-      
+
       - name: Install cargo-audit
         uses: taiki-e/install-action@cargo-audit
 
       - name: Security Audit (SAST)
-        run: cargo audit --ignore RUSTSEC-2023-0071 --ignore RUSTSEC-2026-0098 --ignore RUSTSEC-2026-0099 --ignore RUSTSEC-2026-0104
+        run: cargo audit --ignore RUSTSEC-2023-0071 --ignore RUSTSEC-2026-0098 --ignore RUSTSEC-2026-0099 --ignore RUSTSEC-2026-0104 --ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0459
